@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat - Real-Time Chat App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login / Account Creation Screen -->
+  <div id="login-screen" class="login-card">
+    <h2>💬 PulseChat</h2>
+    <p class="subtitle">Create a quick username to join live chat rooms</p>
+    <form id="join-form">
+      <input type="text" id="username-input" placeholder="Enter your username (e.g., Ram)" required minlength="2">
+      <button type="submit">Join Chat</button>
+    </form>
+  </div>
+
+  <!-- Main Real-Time Chat App -->
+  <div id="chat-app" class="chat-container hidden">
+    <!-- Left Sidebar: Rooms & Online Users -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h3>💬 PulseChat</h3>
+        <span id="current-user-badge" class="user-badge"></span>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>CHAT ROOMS</h4>
+        <ul id="room-list">
+          <li class="active" data-chat="room:General"># General</li>
+          <li data-chat="room:Tech-Talk"># Tech-Talk</li>
+          <li data-chat="room:Random"># Random</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>ACTIVE USERS (Private Chat)</h4>
+        <ul id="online-users-list">
+          <!-- Online users appear here -->
+        </ul>
+      </div>
+
+      <button id="leave-btn" class="leave-btn">Leave Chat</button>
+    </aside>
+
+    <!-- Right Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div>
+          <h3 id="chat-title"># General</h3>
+          <span id="chat-subtitle" class="status-text">Public Room • Real-time connected</span>
+        </div>
+        <button id="clear-history-btn" class="btn-small">Clear History</button>
+      </header>
+
+      <div id="messages-box" class="messages-box">
+        <!-- Messages appear here -->
+      </div>
+
+      <!-- Message & Multimedia Input Bar -->
+      <form id="message-form" class="message-input-bar">
+        <label for="file-input" class="attach-btn" title="Share an Image">📎</label>
+        <input type="file" id="file-input" accept="image/*" class="hidden">
+        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
